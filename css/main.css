@@ -367,15 +367,25 @@ form button { margin-block: 18px; }
 #delivery { color: var(--text); }
 @media (max-width: 700px) {
     .header-inner { flex-wrap: wrap; }
-    .site-header:has(.site-nav:not([hidden])) { position: static; }
     .site-nav { flex: 1 0 100%; flex-wrap: wrap; }
-    .menu-toggle:not([hidden]) + .site-nav { display: grid; gap: 0; padding-bottom: 12px; }
+    .menu-toggle:not([hidden]) + .site-nav {
+        position: absolute;
+        top: 100%;
+        inset-inline: calc(-1 * var(--gutter));
+        display: grid;
+        gap: 0;
+        max-height: calc(100dvh - var(--header-height));
+        overflow-y: auto;
+        padding: 0 var(--gutter) 12px;
+        background: var(--canvas);
+        border-bottom: 1px solid var(--border);
+    }
     .hero, .contact, .engagement-grid, .background-entries,
     .groups, .record-grid, #projects .record-grid {
         grid-template-columns: 1fr;
     }
     .hero { padding-block: 28px; gap: 20px; }
-    .portrait { justify-self: center; width: min(100%, 290px); }
+    .portrait { order: -1; justify-self: center; width: min(100%, 290px); }
     .hero-actions { margin-top: 20px; }
     .hero-intro { font-size: 1rem; }
     .hero-actions .button { flex: 1 1 auto; padding-inline: 12px; }
