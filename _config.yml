@@ -36,8 +36,6 @@ exclude:
   - docs/
   - feedback/
   - assets/
-  - images/alberta_icon.png
-  - images/amirkabir.avif
   - images/amirkabir_icon.png
   - images/me3.jpeg
   - images/portfolio-social.jpg

@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/resume.css">
     <script src="../js/main.js" defer></script>
+    <script src="../js/export-cv.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -40,9 +41,9 @@
 
     <main class="wrap archive" id="main" tabindex="-1">
 <h1>MohammadJavad (MoJa) Ardestani</h1>
-<p class="archive-intro">Applied AI Engineer · Edmonton, Alberta, Canada · <a href="https://www.linkedin.com/in/mohammad-javad-ardestani/">LinkedIn</a></p>
+<p class="archive-intro">Applied AI Engineer · Edmonton, Alberta, Canada · <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/mohammad-javad-ardestani/">LinkedIn</a></p>
 <p>As My Viva’s sole dedicated AI engineer, I shape the AI roadmap with management and own the design, implementation and evaluation of a conversational assistant. My work in machine learning and information retrieval includes training a neural network for book recommendation and developing LongRecall, a framework for measuring which facts language models omit from answers.</p>
-<a class="button cv-download" href="MoJa-Ardestani-CV.pdf" download>Download CV</a>
+<button type="button" class="button cv-download" data-export-cv="../">Export CV</button>
 <nav aria-label="Background sections" class="archive-nav">
 <a href="#experience">Experience</a>
 <a href="#research-experience">Academic</a>
@@ -67,7 +68,6 @@
 <li>Designed multi-agent workflows around the cost and complexity of each task. Selected models and reasoning budgets by task, cached repeated requests and removed unnecessary model calls.</li>
 <li>Implemented retries, fallback paths and rate-limit handling for model services. Logged failures, retries, latency and token usage in a database so engineers could investigate unsuccessful conversations and slow responses.</li>
 <li>Tested individual components and their integration, then reused evaluation scenarios to check for regressions in model behaviour. Documented the architecture and implementation for the engineering team.</li>
-<li>Configured Azure App Service resources and deployed AI services to user acceptance testing (UAT) and staging environments.</li>
 <li>Initiated and prototyped a shared retrieval system that preserves the structure and sequence of program content so agents can consider semantic relevance and a user’s progress through a program.</li>
 <li>Proposed AI roadmap priorities to management, demonstrated working features to business stakeholders and coordinated privacy, safety and deployment requirements across teams.</li>
 </ul>
@@ -118,8 +118,8 @@
 </section>
 <section class="tab-content" id="papers">
 <h2>Publications and preprints</h2>
-<p>1. <strong>M. Ardestani</strong>, E. Kamalloo and D. Rafiei. <a href="https://aclanthology.org/2026.gem-main.84/">Do Nugget-Based Evaluation Patterns Generalize to List-QA?</a> <em>Proceedings of the Fifth Workshop on Generation, Evaluation and Metrics (GEM)</em>, pp. 1071–1081. Association for Computational Linguistics, July 2026. <a href="https://doi.org/10.18653/v1/2026.gem-main.84">DOI 10.18653/v1/2026.gem-main.84</a>.</p>
-<p>2. <strong>M. Ardestani</strong>, E. Kamalloo and D. Rafiei. <a href="https://arxiv.org/abs/2508.15085v1">LongRecall: A Structured Approach for Robust Recall Evaluation in Long-Form Text</a>. Preprint, arXiv:2508.15085v1, 20 August 2025.</p>
+<p>1. <strong>Moja Ardestani</strong>, E. Kamalloo and D. Rafiei. <a target="_blank" rel="noopener" href="https://aclanthology.org/2026.gem-main.84/">Do Nugget-Based Evaluation Patterns Generalize to List-QA?</a> <em>Proceedings of the Fifth Workshop on Generation, Evaluation and Metrics (GEM)</em>, pp. 1071–1081. Association for Computational Linguistics, July 2026. <a target="_blank" rel="noopener" href="https://doi.org/10.18653/v1/2026.gem-main.84">DOI 10.18653/v1/2026.gem-main.84</a>.</p>
+<p>2. <strong>Moja Ardestani</strong>, E. Kamalloo and D. Rafiei. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2508.15085v1">LongRecall: A Structured Approach for Robust Recall Evaluation in Long-Form Text</a>. Preprint, arXiv:2508.15085v1, 20 August 2025.</p>
 </section>
 <section class="tab-content" id="advisory">
 <h2>Industry advisory and educational engagements</h2>

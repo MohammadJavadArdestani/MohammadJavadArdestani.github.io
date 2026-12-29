@@ -22,6 +22,7 @@
     <meta name="twitter:image" content="https://bymoja.me/images/applied-ai-social.png">
     <link rel="stylesheet" href="css/main.css">
     <script src="js/main.js" defer></script>
+    <script src="js/export-cv.js" defer></script>
 </head>
 <body data-page="home">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +47,7 @@
                 <p class="hero-intro">My background spans 5+ years at the intersection of AI research and engineering, encompassing academic research, industry-sponsored R&amp;D, technical consulting, and applied AI development. With foundations in machine learning, natural language processing, and information retrieval, my work ranges from training neural networks and designing RAG pipelines to building conversational and agentic AI systems and developing frameworks for LLM evaluation.</p>
                 <p class="hero-intro">As My Viva's sole dedicated AI engineer, I take AI initiatives from problem definition and architectural design through implementation, evaluation, and integration. Working closely with engineering, product, and business stakeholders, I help translate product objectives into reliable AI capabilities while balancing technical complexity, safety, and operational costs.</p>
                 <div class="hero-actions">
-                    <a class="button" href="resume/MoJa-Ardestani-CV.pdf" download>Download CV</a>
+                    <button type="button" class="button" data-export-cv="">Export CV</button>
                     <a class="button" href="#contact">Get in touch</a>
                 </div>
             </div>
@@ -57,9 +58,9 @@
                     <img src="images/portrait.jpg" width="840" height="1259" fetchpriority="high" alt="Portrait of MoJa Ardestani">
                 </picture>
                 <ul class="social-links" aria-label="Profiles">
-                    <li><a class="reference-button" href="https://www.linkedin.com/in/mohammad-javad-ardestani/" aria-label="LinkedIn"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 2h20v20H2z M5 9v10h3V9z M6.5 4a1.7 1.7 0 1 0 .01 0z M10 9v10h3v-5c0-3 4-3 4 0v5h3v-6c0-5-5-5-7-3V9z"/></svg></a></li>
-                    <li><a class="reference-button" href="https://scholar.google.com/citations?user=6rscKbwAAAAJ" aria-label="Google Scholar"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M0 8 12 1 24 8 19 11A8 8 0 0 0 5 11Z M12 9a7 7 0 1 0 .01 0Z M12 12a4 4 0 1 0 .01 0Z"/></svg></a></li>
-                    <li><a class="reference-button" href="https://github.com/MoJa-Ardestani" aria-label="GitHub"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.26c0 .32.2.7.83.58A12 12 0 0 0 12 0Z"/></svg></a></li>
+                    <li><a target="_blank" rel="noopener" class="reference-button" href="https://www.linkedin.com/in/mohammad-javad-ardestani/" aria-label="LinkedIn"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 2h20v20H2z M5 9v10h3V9z M6.5 4a1.7 1.7 0 1 0 .01 0z M10 9v10h3v-5c0-3 4-3 4 0v5h3v-6c0-5-5-5-7-3V9z"/></svg></a></li>
+                    <li><a target="_blank" rel="noopener" class="reference-button" href="https://scholar.google.com/citations?user=6rscKbwAAAAJ" aria-label="Google Scholar"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M0 8 12 1 24 8 19 11A8 8 0 0 0 5 11Z M12 9a7 7 0 1 0 .01 0Z M12 12a4 4 0 1 0 .01 0Z"/></svg></a></li>
+                    <li><a target="_blank" rel="noopener" class="reference-button" href="https://github.com/MoJa-Ardestani" aria-label="GitHub"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.26.8-.58v-2.2c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.26c0 .32.2.7.83.58A12 12 0 0 0 12 0Z"/></svg></a></li>
                 </ul>
             </figure>
         </section>
@@ -67,7 +68,7 @@
         <section class="wrap section contact" id="contact" tabindex="-1" aria-labelledby="contact-title">
             <div class="section-intro">
                 <h2 id="contact-title">Get in touch</h2>
-                <p>Feel free to get in touch on <a href="https://www.linkedin.com/in/mohammad-javad-ardestani/">LinkedIn</a> or send me a message here.</p>
+                <p>Feel free to get in touch on <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/mohammad-javad-ardestani/">LinkedIn</a> or send me a message here.</p>
             </div>
             <details class="message-dropdown">
                 <summary class="button message-toggle">Send a message</summary>
