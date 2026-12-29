@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Academic | MoJa Ardestani | Applied AI Engineer</title>
+    <meta name="description" content="LongRecall, nugget-based RAG evaluation and the research and education of MoJa Ardestani.">
+    <link rel="canonical" href="https://bymoja.me/research/">
+    <link rel="icon" href="../images/title_icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Academic | MoJa Ardestani | Applied AI Engineer">
+    <meta property="og:description" content="LongRecall, nugget-based RAG evaluation and the research and education of MoJa Ardestani.">
+    <meta property="og:url" content="https://bymoja.me/research/">
+    <meta property="og:image" content="https://bymoja.me/images/applied-ai-social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MoJa Ardestani, Applied AI Engineer in Edmonton, Canada.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Academic | MoJa Ardestani | Applied AI Engineer">
+    <meta name="twitter:description" content="LongRecall, nugget-based RAG evaluation and the research and education of MoJa Ardestani.">
+    <meta name="twitter:image" content="https://bymoja.me/images/applied-ai-social.png">
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="../js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="wordmark" href="../" aria-label="MoJa Ardestani, home">MoJa<span aria-hidden="true">.</span></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a href="../">Home</a>
+                <a href="../experience/">Experience</a>
+                <a href="./" aria-current="page">Academic</a>
+                <a href="../achievements/">Awards &amp; Leadership</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <section class="wrap section research" id="research" tabindex="-1" aria-labelledby="research-title">
+            <!-- <h1 id="research-title">Academic</h1> -->
+                <section id="education">
+                    <h2>Education and coursework</h2>
+                    <div class="record-grid">
+                        <article class="record">
+                            <h3><img src="../images/alberta_icon.png" alt="" width="44" height="44"> MSc in Computing Science</h3>
+                            <p><strong>University of Alberta</strong></p>
+                            <p>Edmonton, Canada · 2023–2025 · GPA: 4.0/4.0</p>
+                            <p><strong>Coursework</strong></p>
+                            <ul class="detail-list">
+                                <li>LLMs for Data Processing &amp; Retrieval</li>
+                                <li>Introduction to NLP</li>
+                                <li>Introduction to ML</li>
+                                <li>Knowledge Graphs</li>
+                            </ul>
+                        </article>
+                        <article class="record">
+                            <h3><img src="../images/amirkabir.avif" alt="" width="44" height="44"> BSc in Computer Engineering</h3>
+                            <p><strong>Amirkabir University (Tehran Polytechnic)</strong></p>
+                            <p>Tehran, Iran · 2018–2023 · GPA: 18.87/20</p>
+                            <p><strong>Coursework</strong></p>
+                            <ul class="detail-list">
+                                <li>Data Mining</li>
+                                <li>Information Retrieval</li>
+                                <li>Artificial Intelligence</li>
+                                <li>Principles of Computational Intelligence</li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+                <section id="papers">
+                    <h2>Papers</h2>
+                    <div class="roles">
+                        <details class="role" id="gem-2026">
+                            <summary><strong>Do Nugget-Based Evaluation Patterns Generalize to List-QA?</strong><span class="role-meta">Published in GEM 2026 Proceedings</span></summary>
+                            <div class="role-body">
+                                <p>MohammadJavad Ardestani, Ehsan Kamalloo, and Davood Rafiei</p>
+                                <p>Designed and conducted a reproducibility study investigating the generalizability of nugget-based evaluation frameworks beyond their original application to open-ended question answering.</p>
+                                <p>Reproduced and adapted the AutoNuggetizer evaluation framework to assess seven retrieval-augmented generation (RAG) systems on list-based question-answering tasks. Investigated the impact of automating different stages of the evaluation process on system rankings and agreement with human judgments.</p>
+                                <p>The findings demonstrated that fully automated evaluation could preserve system rankings, while combining human-defined information nuggets with automated fact matching achieved stronger agreement with human evaluation.</p>
+                                <a class="reference-button" href="https://aclanthology.org/2026.gem-main.84/">Read the List-QA paper</a>
+                                <a class="reference-button" href="https://github.com/MoJa-Ardestani/ReproNLP-2026">View on GitHub</a>
+                            </div>
+                        </details>
+                        <details class="role" id="longrecall">
+                            <summary><strong>LongRecall: A Structured Approach for Robust Recall Evaluation in Long-Form Text</strong><span class="role-meta">arXiv Preprint · 2025</span></summary>
+                            <div class="role-body">
+                                <p>MohammadJavad Ardestani, Ehsan Kamalloo, and Davood Rafiei</p>
+                                <p>Developed LongRecall, a structured evaluation framework designed to address the limitations of existing evaluation methods in measuring the completeness of long-form responses generated by large language models.</p>
+                                <p>Designed a multi-stage evaluation pipeline combining fact extraction, lexical and semantic candidate selection, and natural language inference to identify missing information, including facts expressed through paraphrasing or distributed across multiple statements.</p>
+                                <p>Conducted extensive experiments across list-based and open-ended question-answering benchmarks. On the standard QAMPARI subset, LongRecall improved fact-matching F1 from 0.52 with holistic prompting to 0.86. Both methods used Gemini 1.5 Flash as the evaluator.</p>
+                                <a class="reference-button" href="https://arxiv.org/abs/2508.15085v1">Read the LongRecall preprint</a>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+                <section id="research-experience">
+                    <h2>Research experience</h2>
+                    <div class="roles">
+                        <details class="role">
+                            <summary><strong>Research Assistant</strong><span>University of Alberta</span><span class="role-meta">January 2024 – September 2025 <small>Edmonton, Canada</small></span></summary>
+                            <div class="role-body">
+                                <p>Conducted research at the intersection of natural language processing, information retrieval, and large language model evaluation, with a particular focus on designing reliable methods for assessing the completeness of generated responses.</p>
+                                <p>Formulated research questions, developed experimental frameworks, selected evaluation methodologies and baselines, and conducted comparative experiments across multiple question-answering benchmarks.</p>
+                                <p>Designed human annotation guidelines, coordinated human evaluation, and performed systematic error analysis to investigate the limitations of automated evaluation methods and identify factors affecting their reliability and generalizability.</p>
+                                <p>This research resulted in the development of LongRecall and a separate reproducibility study published in the GEM 2026 workshop proceedings.</p>
+                            </div>
+                        </details>
+                        <details class="role">
+                            <summary><strong>Research Intern</strong><span>AGH University of Science and Technology</span><span class="role-meta">August 2022 – February 2023 <small>Kraków, Poland</small></span></summary>
+                            <div class="role-body">
+                                <p>Selected for an international research internship through an IAESTE nomination.</p>
+                                <p>Conducted research on incremental learning, investigating challenges associated with overfitting and model adaptation in environments where new training data becomes available over time.</p>
+                                <p>Explored adaptive learning strategies and proposed a cluster-based weighting mechanism that adjusts the influence of training examples during backpropagation based on their respective cluster sizes, aiming to address imbalances in evolving training datasets.</p>
+                            </div>
+                        </details>
+                        <details class="role">
+                            <summary><strong>Research Intern</strong><span>Institute for Research in Fundamental Sciences (IPM)</span><span class="role-meta">August 2020 – February 2021 <small>Tehran, Iran</small></span></summary>
+                            <div class="role-body">
+                                <p>Explored the intersection of computational modelling and cognitive science, investigating mathematical approaches to representing and understanding cognitive processes.</p>
+                                <p>Studied computational methodologies and their potential applications in cognitive science research, developing a foundation in interdisciplinary scientific inquiry and mathematical modelling.</p>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+                <section id="projects">
+                    <h2>Academic projects</h2>
+                    <div class="record-grid">
+                        <article class="record">
+                            <h3>Knowledge Graph Construction</h3>
+                            <p>Collaborated on an LLM-based pipeline for extracting triples and events from text for knowledge graph construction. Compared zero-shot, few-shot and chain-of-thought prompting across GPT, Gemini and LLaMA models, and automated evaluation using precision, recall and F1 on RE-TACRED, SciERC and MAVEN.</p>
+                            <a class="entry-link" href="https://github.com/MoJa-Ardestani/CoT-Prompting-for-KGC">View on GitHub</a>
+                        </article>
+                        <article class="record">
+                            <h3>SQL Explanation Generation</h3>
+                            <p>Built a system that generates natural-language explanations of SQL queries in the context of user questions. Using the Spider and BIRD text-to-SQL benchmarks, I investigated whether supplying these explanations helps language models understand query semantics, generate SQL and diagnose their errors.</p>
+                        </article>
+                        <article class="record">
+                            <h3>Persian Information Retrieval System</h3>
+                            <p>Built a Persian news search engine with text normalization, tokenization, an inverted index and TF-IDF ranking. Implemented champion lists, heap-based retrieval, k-means clustering and KNN-based document categorization, then integrated Elasticsearch for Boolean queries and n-gram spelling correction.</p>
+                            <a class="entry-link" href="https://github.com/MoJa-Ardestani/Information-Retrieval-System">View on GitHub</a>
+                        </article>
+                        <article class="record">
+                            <h3>Artificial Neural Network Framework</h3>
+                            <p>Built a configurable neural network framework from scratch in NumPy, implementing forward propagation, backpropagation and gradient descent. Compared scalar and vectorized implementations and tested MNIST robustness: shifting digits four pixels reduced reported accuracy from about 91% to below 30%.</p>
+                            <a class="entry-link" href="https://github.com/MohammadJavadArdestani/ANN_framework_for_Hand-Written_Digit_Recognition">View on GitHub</a>
+                        </article>
+                        <article class="record">
+                            <h3>Medical Image Classification</h3>
+                            <p>Fine-tuned all layers of a pretrained DenseNet-121 in PyTorch to classify chest X-rays as COVID-19 positive or healthy, using images from three public datasets. Trained on 850 images and evaluated on 400 test images, reporting 81% accuracy alongside class-level precision, recall and F1-score metrics.</p>
+                            <a class="entry-link" href="https://github.com/MoJa-Ardestani/Medical-Image-Processing">View on GitHub</a>
+                        </article>
+                        <article class="record">
+                            <h3>Predictive Modelling and Data Mining</h3>
+                            <p>Implemented five data mining projects, including an XGBoost diabetes classifier on roughly 70,000 records with cross-validation and hyperparameter tuning. Trained TensorFlow neural classifiers, mined transaction association rules with Apriori and analyzed clustering behavior with k-means and DBSCAN.</p>
+                            <a class="entry-link" href="https://github.com/MoJa-Ardestani/Data-Mining-projects">View on GitHub</a>
+                        </article>
+                    </div>
+                </section>
+        </section>
+    </main>
+
+    <footer class="wrap site-footer">
+        <p>© 2026 MoJa Ardestani</p>
+    </footer>
+</body>
+</html>

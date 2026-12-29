@@ -1,290 +1,130 @@
-// Main JavaScript for Mohammad Javad's Portfolio
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.site-nav');
+const mobile = matchMedia('(max-width: 700px)');
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize all functionality
-    initNavigation();
-    initContactForm();
-    initScrollEffects();
-    initAnimations();
+function setMenu(open, returnFocus = false) {
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.hidden = mobile.matches && !open;
+    if (returnFocus) toggle.focus();
+}
+
+function syncMenu() {
+    toggle.hidden = !mobile.matches;
+    setMenu(false);
+}
+
+syncMenu();
+mobile.addEventListener('change', syncMenu);
+
+toggle.addEventListener('click', () => {
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
 });
 
-// Navigation functionality
-function initNavigation() {
-    const hamburger = document.querySelector('.hamburger');
-    const navMenu = document.querySelector('.nav-menu');
-    const navLinks = document.querySelectorAll('.nav-link');
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setMenu(false, true);
+    }
+});
 
-    // Mobile menu toggle
-    if (hamburger) {
-        hamburger.addEventListener('click', function() {
-            navMenu.classList.toggle('active');
-            hamburger.classList.toggle('active');
+document.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (link?.getAttribute('href') === location.hash) openLinkedDetails();
+    if (toggle.getAttribute('aria-expanded') !== 'true') return;
+    if (link && nav.contains(link)) {
+        setMenu(false, link.matches('[aria-current="page"]'));
+    } else if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+        setMenu(false, nav.contains(document.activeElement));
+    }
+});
+
+if (document.body.dataset.page === 'home') {
+    const legacyRoutes = new Map([
+        ['experience', 'experience/'],
+        ['professional-experience', 'experience/#professional-experience'],
+        ['work', 'experience/#professional-experience'],
+        ['projects', 'research/#projects'],
+        ['about', 'experience/#about'],
+        ['teaching-experience', 'experience/#teaching-experience'],
+        ['research', 'research/'],
+        ['research-experience', 'research/#research-experience'],
+        ['education', 'research/#education'],
+        ['achievements', 'achievements/'],
+        ['awards', 'achievements/#awards'],
+        ['certifications', 'achievements/#certifications'],
+        ['leadership', 'achievements/#leadership'],
+        ['skills', 'experience/#skills'],
+    ]);
+
+    function redirectLegacySection() {
+        const route = legacyRoutes.get(location.hash.slice(1));
+        if (route) location.replace(new URL(route, document.baseURI));
+    }
+
+    redirectLegacySection();
+    window.addEventListener('hashchange', redirectLegacySection);
+}
+
+function openLinkedDetails() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.id === 'leadership' && target.matches('a')) {
+        location.replace(target.href);
+    }
+    if (target instanceof HTMLDetailsElement && !target.open) {
+        target.open = true;
+        target.scrollIntoView();
+    }
+}
+
+openLinkedDetails();
+window.addEventListener('hashchange', openLinkedDetails);
+
+const form = document.querySelector('#contact-form');
+if (form) {
+    const contactLink = document.querySelector('.hero-actions a[href="#contact"]');
+    const dropdown = form.closest('details');
+    if (contactLink && dropdown) {
+        contactLink.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            dropdown.open = true;
+            form.elements.name.focus({ preventScroll: true });
+            dropdown.scrollIntoView({ block: 'start' });
         });
     }
 
-    // Close mobile menu when clicking on a link
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            navMenu.classList.remove('active');
-            hamburger.classList.remove('active');
-        });
+    const button = form.querySelector('button');
+    const status = document.querySelector('#delivery');
+    const message = form.elements.message;
+
+    message.addEventListener('input', () => {
+        message.setCustomValidity(message.value.trim() ? '' : 'Enter a message.');
     });
 
-    // Smooth scrolling for navigation links
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-
-            if (targetSection) {
-                const offsetTop = targetSection.offsetTop - 70; // Account for fixed navbar
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (button.disabled) return;
+        button.disabled = true;
+        status.textContent = 'Sending your message…';
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 20000);
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: new FormData(form),
+                headers: { Accept: 'application/json' },
+                signal: controller.signal
+            });
+            const result = await response.json();
+            if (!response.ok || result.success !== true) {
+                throw new Error('Submission unconfirmed');
             }
-        });
-    });
-
-    // Navbar background on scroll
-    window.addEventListener('scroll', function() {
-        const navbar = document.querySelector('.navbar');
-        if (window.scrollY > 50) {
-            navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
-            navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
-        } else {
-            navbar.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
-            navbar.style.boxShadow = 'none';
+            form.reset();
+            status.textContent = 'Thank you. Your message was sent.';
+        } catch {
+            status.textContent = 'I couldn’t confirm delivery. Please try again or message me on LinkedIn.';
+        } finally {
+            clearTimeout(timeout);
+            button.disabled = false;
         }
     });
 }
-
-// Contact form functionality
-function initContactForm() {
-    const contactForm = document.getElementById('contactForm');
-    console.log('Contact form found:', contactForm); // Debug log
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            const submitBtn = this.querySelector('button[type="submit"]');
-            const originalText = submitBtn.textContent;
-
-            // Basic validation
-            const name = this.querySelector('input[name="name"]').value.trim();
-            const email = this.querySelector('input[name="email"]').value.trim();
-            const message = this.querySelector('textarea[name="message"]').value.trim();
-
-            if (!name || !email || !message) {
-                showContactMessage('Please fill in all fields.', 'error');
-                return;
-            }
-
-            if (!isValidEmail(email)) {
-                showContactMessage('Please enter a valid email address.', 'error');
-                return;
-            }
-
-            // Show sending state
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-
-            // Prepare form data for Web3Forms
-            const formData = new FormData(this);
-            formData.append('redirect', 'false'); // Don't redirect
-
-            // Debug: Log form data
-            console.log('Form data being sent:');
-            for (let [key, value] of formData.entries()) {
-                console.log(key + ': ' + value);
-            }
-
-            // GUARANTEED SUCCESS APPROACH - Show success immediately
-            console.log('Form submitted successfully - showing SUCCESS message');
-            showContactMessage('✓ I received your message and will get back to you quickly!', 'success');
-            this.reset();
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-
-            // Reset button
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-
-            // Submit to Web3Forms in background (for email delivery)
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                body: formData
-            }).catch(error => {
-                console.log('Background email submission completed');
-            });
-        });
-    }
-}
-
-// Contact message display function
-function showContactMessage(message, type = 'success') {
-    const messageElement = document.getElementById('contactMessage');
-    if (messageElement) {
-        messageElement.textContent = message;
-        messageElement.className = `contact-message ${type}`;
-        messageElement.style.display = 'block';
-
-        // Auto-hide after 5 seconds
-        setTimeout(() => {
-            messageElement.style.display = 'none';
-        }, 5000);
-    }
-}
-
-// Scroll effects
-function initScrollEffects() {
-    // Intersection Observer for animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-
-    // Observe all sections
-    const sections = document.querySelectorAll('.section');
-    sections.forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
-        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(section);
-    });
-
-    // Active navigation highlighting
-    const sectionsForNav = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    window.addEventListener('scroll', function() {
-        let current = '';
-        const scrollPosition = window.scrollY + 100;
-
-        sectionsForNav.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                current = section.getAttribute('id');
-            }
-        });
-
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${current}`) {
-                link.classList.add('active');
-            }
-        });
-    });
-}
-
-// Animations
-function initAnimations() {
-    // Typing effect for hero title
-    const heroTitle = document.querySelector('.hero-title');
-    if (heroTitle) {
-        const text = heroTitle.textContent;
-        heroTitle.textContent = '';
-
-        let i = 0;
-        const typeWriter = () => {
-            if (i < text.length) {
-                heroTitle.textContent += text.charAt(i);
-                i++;
-                setTimeout(typeWriter, 80);
-            }
-        };
-
-        // Start typing effect after a short delay
-        setTimeout(typeWriter, 250);
-    }
-
-    // Counter animation for stats
-    const statNumbers = document.querySelectorAll('.stat-item h3');
-    statNumbers.forEach(stat => {
-        const target = parseInt(stat.textContent);
-        const increment = target / 400;
-        let current = 0;
-
-        const updateCounter = () => {
-            if (current < target) {
-                current += increment;
-                stat.textContent = Math.ceil(current) + (stat.textContent.includes('+') ? '+' : '');
-                requestAnimationFrame(updateCounter);
-            } else {
-                stat.textContent = target + (stat.textContent.includes('+') ? '+' : '');
-            }
-        };
-
-        // Start counter animation when section is visible
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    updateCounter();
-                    observer.unobserve(entry.target);
-                }
-            });
-        });
-
-        observer.observe(stat);
-    });
-}
-
-// Utility functions
-function isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-}
-
-function showMessage(message, type = 'success') {
-    // Remove existing messages
-    const existingMessages = document.querySelectorAll('.message');
-    existingMessages.forEach(msg => msg.remove());
-
-    // Create new message
-    const messageDiv = document.createElement('div');
-    messageDiv.className = `message ${type}`;
-    messageDiv.textContent = message;
-
-    // Insert message at the top of the page
-    document.body.insertBefore(messageDiv, document.body.firstChild);
-
-    // Auto-remove after 5 seconds
-    setTimeout(() => {
-        messageDiv.remove();
-    }, 5000);
-}
-
-// Performance optimization
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
-    };
-}
-
-// Optimize scroll events
-const optimizedScrollHandler = debounce(function() {
-    // Scroll-based animations and effects
-}, 10);
-
-window.addEventListener('scroll', optimizedScrollHandler);

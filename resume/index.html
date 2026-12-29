@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume | MoJa Ardestani | Applied AI Engineer</title>
+    <meta name="description" content="MoJa Ardestani’s CV covering applied AI engineering, NLP, information retrieval and evaluation.">
+    <link rel="canonical" href="https://bymoja.me/resume/">
+    <link rel="icon" href="../images/title_icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Resume | MoJa Ardestani | Applied AI Engineer">
+    <meta property="og:description" content="MoJa Ardestani’s CV covering applied AI engineering, NLP, information retrieval and evaluation.">
+    <meta property="og:url" content="https://bymoja.me/resume/">
+    <meta property="og:image" content="https://bymoja.me/images/applied-ai-social.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="MoJa Ardestani, Applied AI Engineer in Edmonton, Alberta, Canada.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Resume | MoJa Ardestani | Applied AI Engineer">
+    <meta name="twitter:description" content="MoJa Ardestani’s CV covering applied AI engineering, NLP, information retrieval and evaluation.">
+    <meta name="twitter:image" content="https://bymoja.me/images/applied-ai-social.png">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/resume.css">
+    <script src="../js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="wordmark" href="../" aria-label="MoJa Ardestani, home">MoJa<span aria-hidden="true">.</span></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <a href="../">Home</a>
+                <a href="../experience/">Experience</a>
+                <a href="../research/">Academic</a>
+                <a href="../achievements/">Awards &amp; Leadership</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap archive" id="main" tabindex="-1">
+<h1>MohammadJavad (MoJa) Ardestani</h1>
+<p class="archive-intro">Applied AI Engineer · Edmonton, Alberta, Canada · <a href="https://www.linkedin.com/in/mohammad-javad-ardestani/">LinkedIn</a></p>
+<p>As My Viva’s sole dedicated AI engineer, I shape the AI roadmap with management and own the design, implementation and evaluation of a conversational assistant. My work in machine learning and information retrieval includes training a neural network for book recommendation and developing LongRecall, a framework for measuring which facts language models omit from answers.</p>
+<a class="button cv-download" href="MoJa-Ardestani-CV.pdf" download>Download CV</a>
+<nav aria-label="Background sections" class="archive-nav">
+<a href="#experience">Experience</a>
+<a href="#research-experience">Academic</a>
+<a href="#education">Education</a>
+<a href="#teaching-experience">Teaching</a>
+<a href="#projects">Projects</a>
+<a href="#languages">Languages</a>
+<a href="#leadership">Leadership</a>
+<a href="#awards">Awards</a>
+<a href="#certifications">Certifications</a>
+<a href="#papers">Papers</a>
+</nav>
+<section class="tab-content" id="experience">
+<h2>Professional experience</h2>
+<h3>AI Engineer | My Viva Inc.</h3>
+<p>Edmonton, Alberta, Canada · February 2026–present</p>
+<ul>
+<li>Developed a guided reflection prototype into a personalized conversational assistant for a pilot study on a digital health platform. Defined how the assistant should respond, designed and implemented the AI workflows in Python, and worked with software engineers to integrate them through application APIs and a SQL database.</li>
+<li>Built conversational memory that combines summaries of earlier interactions with user profile information. Prioritized recent context when a topic resurfaced so the assistant could adapt its follow-up questions across sessions.</li>
+<li>Designed an evaluation process for memory, safety and conversational behaviour. Built automated LLM-as-judge checks, wrote scenarios and structured feedback forms for two rounds of domain expert review, and used the findings to refine how the assistant responded.</li>
+<li>Implemented safeguards to limit responses to medical questions and mask sensitive information before storage or external processing. Kept safety checks in place while streaming responses incrementally.</li>
+<li>Designed multi-agent workflows around the cost and complexity of each task. Selected models and reasoning budgets by task, cached repeated requests and removed unnecessary model calls.</li>
+<li>Implemented retries, fallback paths and rate-limit handling for model services. Logged failures, retries, latency and token usage in a database so engineers could investigate unsuccessful conversations and slow responses.</li>
+<li>Tested individual components and their integration, then reused evaluation scenarios to check for regressions in model behaviour. Documented the architecture and implementation for the engineering team.</li>
+<li>Configured Azure App Service resources and deployed AI services to user acceptance testing (UAT) and staging environments.</li>
+<li>Initiated and prototyped a shared retrieval system that preserves the structure and sequence of program content so agents can consider semantic relevance and a user’s progress through a program.</li>
+<li>Proposed AI roadmap priorities to management, demonstrated working features to business stakeholders and coordinated privacy, safety and deployment requirements across teams.</li>
+</ul>
+<h3>Machine Learning Resident | Alberta Machine Intelligence Institute (Amii)</h3>
+<p>Edmonton, Alberta, Canada · October 2025–February 2026</p>
+<ul>
+<li>Worked with a product manager, lead engineer and game designer to define what a daily reflection tool should do. Proposed a conversational approach, secured agreement on the design and demonstrated progress weekly.</li>
+<li>Independently built a working prototype in about three months under an Amii scientist’s supervision. Used Python, LangChain and OpenAI APIs to adapt follow-up questions across four reflection topics within a conversation.</li>
+<li>Kept conversation state within each session, allowing the client team to try the prototype and give feedback before any database integration.</li>
+<li>Wrote a research report comparing existing approaches and explaining the design. Containerized the prototype with Docker, tested it and handed the client the code and instructions for configuration, deployment and use.</li>
+</ul>
+</section>
+<section class="tab-content" id="research-experience">
+<h2>Machine learning and information retrieval research</h2>
+<h3>MSc research | University of Alberta</h3>
+<p>Edmonton, Alberta, Canada · Research Assistant · Research period 2024–2025</p>
+<p><strong>LongRecall — measuring completeness in long-form answers</strong></p>
+<ul>
+<li>Formulated the research question and developed LongRecall to identify which reference facts an answer covers, including facts expressed through paraphrases or spread across multiple statements.</li>
+<li>Built a pipeline that extracts facts, finds likely matches using lexical similarity and checks entailment with a language model. Reserved embedding search for unresolved facts and excluded previously rejected pairs to avoid repeated checks.</li>
+<li>Selected lexical and holistic prompting baselines and ran experiments on list-based and free-form question answering. On the standard subset (900 cases), replacing a holistic prompt with LongRecall increased fact-matching F1 from <strong>0.52 to 0.86 on QAMPARI</strong>, <strong>0.36 to 0.80 on RoMQA</strong> and <strong>0.42 to 0.53 on ExpertQA</strong>. Both methods used Gemini 1.5 Flash.</li>
+<li>Wrote annotation guidelines and coordinated the authors’ review of 80 fact pairs each from QAMPARI and ExpertQA. Compared human and automated judgments to examine disagreements over missing details and partial coverage.</li>
+<li>Analyzed where valid matches were lost during candidate selection and entailment checking. In the study, the stricter Qwen verifier reduced false positives but missed more valid matches than Gemini across all three error-analysis samples.</li>
+<li>Wrote the initial manuscript and incorporated feedback from coauthors Ehsan Kamalloo and Davood Rafiei.</li>
+</ul>
+<p><strong>Reproducing nugget-based evaluation for list questions</strong></p>
+<ul>
+<li>Designed and implemented a study testing whether AutoNuggetizer, originally evaluated on open-ended questions, could compare seven retrieval-augmented generation (RAG) systems on QAMPARI.</li>
+<li>Ran the experiments, analyzed the results and drafted the paper. Fully automated evaluation preserved system rankings, while agreement with human evaluation was stronger when automation was limited to matching predefined facts to answers.</li>
+</ul>
+<h3>Machine Learning Researcher – Industry-Sponsored R&amp;D Project | Taaghche</h3>
+<p>Bachelor’s thesis · Amirkabir University of Technology · Tehran Province, Iran · June 2021–May 2023</p>
+<ul>
+<li>Designed and built a recommendation component to find related books beyond title and keyword matches. Used full texts, summaries, descriptions and reader reviews to represent book content.</li>
+<li>Trained a convolutional neural network (CNN) to identify authors, then froze intermediate layers and used their outputs as book embeddings for recommendation.</li>
+<li>Evaluated recommendations offline and through human review. Handed the component to Taaghche’s team, which integrated it into its system.</li>
+</ul>
+<h3>Research Intern | AGH University of Science and Technology</h3>
+<p>Kraków, Poland · August 2022–February 2023 · Nominated by IAESTE</p>
+<ul>
+<li>Investigated overfitting in incremental learning. Proposed weighting training examples inversely to the size of their clusters so smaller clusters would have greater influence per example as new data arrived.</li>
+</ul>
+<h3>Research Intern | Institute for Research in Fundamental Sciences (IPM)</h3>
+<p>Tehran, Iran · August 2020–February 2021</p>
+<ul>
+<li>Explored mathematical modelling and computational methods for cognitive science research.</li>
+</ul>
+</section>
+<section class="tab-content" id="papers">
+<h2>Publications and preprints</h2>
+<p>1. <strong>M. Ardestani</strong>, E. Kamalloo and D. Rafiei. <a href="https://aclanthology.org/2026.gem-main.84/">Do Nugget-Based Evaluation Patterns Generalize to List-QA?</a> <em>Proceedings of the Fifth Workshop on Generation, Evaluation and Metrics (GEM)</em>, pp. 1071–1081. Association for Computational Linguistics, July 2026. <a href="https://doi.org/10.18653/v1/2026.gem-main.84">DOI 10.18653/v1/2026.gem-main.84</a>.</p>
+<p>2. <strong>M. Ardestani</strong>, E. Kamalloo and D. Rafiei. <a href="https://arxiv.org/abs/2508.15085v1">LongRecall: A Structured Approach for Robust Recall Evaluation in Long-Form Text</a>. Preprint, arXiv:2508.15085v1, 20 August 2025.</p>
+</section>
+<section class="tab-content" id="advisory">
+<h2>Industry advisory and educational engagements</h2>
+<h3>AICAP WILO Participant | Amii</h3>
+<p>Edmonton, Alberta, Canada · January 2024–October 2025</p>
+<p><strong>AI Literacy — Content Development Support, Training Team</strong> · August–October 2025</p>
+<ul>
+<li>Researched and wrote approximately six articles on machine learning, deep learning, computer vision and natural language processing for beginner through advanced learners. Built a runnable notebook for each article, primarily in Python, so readers could experiment with the methods.</li>
+</ul>
+<p><strong>AI Research Planning &amp; Initiation (AIRPI), Advanced Technology Team</strong> · July–September 2025</p>
+<ul>
+<li>Designed a data pipeline for building and maintaining a multimodal RAG system, targeting fast, accurate retrieval. Built and tested a proof of concept on representative data to assess whether the design met project requirements.</li>
+</ul>
+<p><strong>Client Coaching — Startup Mentorship, Startup Team</strong> · December 2024–May 2025</p>
+<ul>
+<li>Advised startup teams on selecting machine learning models to run locally, choosing retrieval methods and designing complex RAG pipelines. Explained the trade-offs to technical and business stakeholders.</li>
+</ul>
+<p><strong>Project Validation — Technical Advisement, Industry Team</strong> · January–April 2024</p>
+<ul>
+<li>Worked with an industry client under an Amii ML scientist’s supervision to clarify the problem and assess whether AI was feasible given the available data and resources.</li>
+<li>Compared approaches, designed the proposed ML system and wrote a report detailing implementation options for each component. Co-presented the recommendations with the supervising scientist.</li>
+</ul>
+</section>
+<section class="tab-content" id="education">
+<h2>Education</h2>
+<p><strong>MSc in Computing Science | University of Alberta</strong> · Edmonton, Alberta, Canada · 2023–2025  </p>
+<p>GPA 4.0/4.0 · Thesis defended November 2025</p>
+<ul>
+<li>Graduate coursework included natural language processing, knowledge graphs, machine learning and language models for data processing and retrieval.</li>
+</ul>
+<p><strong>BSc in Computer Engineering | Amirkabir University of Technology (Tehran Polytechnic)</strong> · Tehran, Iran · 2018–2023  </p>
+<p>GPA 18.87/20  </p>
+<p>Thesis — <em>Design and Implementation of a Content-based E-book Recommendation System</em></p>
+</section>
+<section class="tab-content" id="projects">
+<h2>Additional academic projects</h2>
+<ul>
+<li><strong>Knowledge graph construction.</strong> Explored few-shot and chain-of-thought prompting for extracting triples and events from text. Developed automated checks to evaluate the generated outputs.</li>
+<li><strong>SQL explanation generation.</strong> Built a system to explain SQL queries in the context of natural language questions. Used Spider and BIRD to study how explanations could guide language models in generating and debugging queries.</li>
+<li><strong>Predictive modelling and data mining.</strong> Built an XGBoost classifier for diabetes risk prediction and trained neural classifiers. Applied association rule mining to transaction data and explored clustering with DBSCAN and k-means.</li>
+</ul>
+</section>
+<section class="tab-content" id="teaching-experience">
+<h2>Teaching</h2>
+<h3>Teaching Assistant | University of Alberta</h3>
+<p>Edmonton, Alberta, Canada · September 2023–April 2025</p>
+<ul>
+<li>Led programming labs and office hours, assessed coursework and gave students feedback on programming practices, code quality and algorithmic thinking.</li>
+</ul>
+<h3>Instructor | Tehran Institute of Technology</h3>
+<p>Tehran Province, Iran · July 2019–July 2023</p>
+<ul>
+<li>Taught C programming, Python and machine learning to more than 100 students and working professionals across courses.</li>
+<li>Expanded institute course outlines into lessons, hands-on projects, assignments and assessments.</li>
+</ul>
+<h3>Teaching Assistant | Amirkabir University of Technology</h3>
+<p>Tehran, Iran · 2019–2022</p>
+<ul>
+<li>Created interactive projects that let students apply concepts from lectures and collaborated with the teaching team on assignments and exams.</li>
+</ul>
+</section>
+<section class="tab-content" id="leadership">
+<h2>Leadership and service</h2>
+<p><strong>Director of External Relations and Partnerships | Computing Science Graduate Students’ Association, University of Alberta</strong> · May 2024–May 2025</p>
+<ul>
+<li>Secured sponsorship for a welcome event attended by approximately 250 guests. Wrote the proposal, negotiated with the sponsor and coordinated the budget and event arrangements.</li>
+</ul>
+<p><strong>Director of the Scientific Committee | Amirkabir Artificial Intelligence Summit</strong> · 2020–2023</p>
+<ul>
+<li>Selected AI topics, matched speakers to their areas of expertise and coordinated invitations and talk schedules.</li>
+</ul>
+<p><strong>Competitions and events | Students’ Scientific Chapter, Amirkabir University of Technology</strong></p>
+<p>ACM Programming Competition · Amirkabir Linux Festival · AUT GameCraft</p>
+</section>
+<section class="tab-content" id="awards">
+<h2>Honours</h2>
+<ul>
+<li>Alberta Graduate Excellence Scholarship (AGES) · 2025</li>
+<li>Jeffrey R Sampson Memorial Graduate Prize, University of Alberta · 2024</li>
+<li>Outstanding undergraduate recognition, Amirkabir University of Technology · 2020</li>
+</ul>
+</section>
+<section class="tab-content" id="certifications">
+<h2>Selected credentials and professional development</h2>
+<ul>
+<li><strong>Amii</strong> — Applied AI Certificate (2025) and Responsible AI training in innovation, governance and scaling (2026)</li>
+<li><strong>DeepLearning.AI</strong> — Finetuning Large Language Models and LangChain for LLM Application Development (2025)</li>
+<li><strong>Lab2Market</strong> — Discover, Winter 2025 National Cohort</li>
+<li><strong>Duke University</strong> — AI Product Management Specialization</li>
+<li><strong>Microsoft</strong> — AI Product Manager Professional Certificate</li>
+<li><strong>Google</strong> — Project Management Professional Certificate</li>
+</ul>
+</section>
+<section class="tab-content" id="languages">
+<h2>Languages</h2>
+<p>English · Full professional proficiency  </p>
+<p>Persian · Native or bilingual proficiency</p>
+</section>
+</main>
+
+    <footer class="wrap site-footer">
+        <p>© 2026 MoJa Ardestani</p>
+    </footer>
+</body>
+</html>

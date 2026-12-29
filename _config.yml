@@ -1,8 +1,8 @@
 # GitHub Pages Configuration
-title: "MoJa Ardestani - Portfolio"
-description: "Machine Learning Researcher and Applied Scientist specializing in Deep Learning, NLP, and LLMs"
+title: "MoJa Ardestani | Applied AI Engineer"
+description: "Applied AI Engineer in Edmonton working on conversational AI, information retrieval and AI evaluation"
 author: "MoJa Ardestani"
-url: "https://mohammadjavadardestani.github.io"
+url: "https://bymoja.me"
 baseurl: ""
 
 # Jekyll Configuration
@@ -30,12 +30,23 @@ exclude:
   - server_with_save.py
   - .gitignore
   - .github
+  - .agents
+  - .branding-review
+  - _config.yml
+  - docs/
+  - feedback/
+  - assets/
+  - images/alberta_icon.png
+  - images/amirkabir.avif
+  - images/amirkabir_icon.png
+  - images/me3.jpeg
+  - images/portfolio-social.jpg
+  - images/title_icon_v1.png
+  - images/title_icon_white.png
 
 # Include files
 include:
-  - _config.yml
   - index.html
   - css/
   - js/
   - images/
-  - assets/

@@ -1,0 +1,96 @@
+.archive { padding-block: 44px 46px; }
+.archive > .page-navigation { margin-block: 40px 0; }
+.archive h4 { margin-block: 18px 6px; }
+.archive ul { padding-left: 22px; color: var(--secondary); }
+.archive :is(.tab-content, .experience-subtab) { margin-top: 44px; }
+.archive-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 22px;
+}
+.archive-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.archive :is(.education-item, .timeline-content, .project-card, .skill-category, .leadership-item) {
+    padding: 19px 21px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+}
+.archive :is(.timeline-item, .education-item, .project-card, .skill-category, .leadership-item) + * { margin-top: 12px; }
+.archive .timeline-content > p { margin-block: 5px; }
+.archive .experience-header > span, .archive .project-tags { color: var(--muted); font-size: 0.9rem; }
+.archive .project-tags { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 7px; }
+.archive .course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; }
+.archive .course-item { display: flex; flex-wrap: wrap; gap: 0 9px; }
+.archive .timeline p { border: 0; padding: 0; }
+.archive .project-header > a { margin-block: 4px 9px; }
+.archive .timeline-content > .reference-button, .archive .leadership-links { margin-top: 8px; }
+.archive .project-card > .reference-button { margin-top: 6px; }
+
+.archive > .archive-intro { margin-bottom: 15px; }
+.archive .section { padding-block: 0; }
+.archive .archive-intro + .projects-grid { margin-top: 18px; }
+.archive .leadership-card {
+    padding: 19px 21px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--surface);
+}
+.archive .leadership-card + .leadership-card { margin-top: 12px; }
+
+@media screen and (max-width: 700px) {
+    .archive .course-grid { grid-template-columns: 1fr; }
+}
+.cv-download { margin-block: 20px; }
+@page { margin: 0.5in; }
+@media print {
+    :root {
+        color-scheme: light;
+        --canvas: white;
+        --surface: white;
+        --text: #151515;
+        --secondary: #303030;
+        --muted: #434343;
+        --accent: #333;
+        --border: #aaa;
+    }
+    .cv-download, .site-header, .skip-link, .archive-nav, .page-navigation, .site-footer { display: none; }
+    .archive { width: auto; padding: 0; }
+    body { font-size: 10pt; line-height: 1.35; }
+    .archive p { max-width: none; }
+    .archive p + p { margin-top: 4pt; }
+    .archive .project-card + .project-card { margin-top: 6pt; }
+    .archive h1 { font-size: 24pt; margin-block: 0 6pt; }
+    .archive h2 { font-size: 16pt; margin-bottom: 8pt; break-after: avoid; }
+    .archive h3 { font-size: 11pt; }
+    .archive :is(.tab-content, .experience-subtab) { margin-top: 12pt; }
+    .archive :is(.education-item, .timeline-content, .project-card, .leadership-card, .skill-category) {
+        padding: 6pt;
+    }
+    .archive .reference-button { min-height: auto; padding: 0; border: 0; }
+    .archive .education-info p { display: inline; }
+    .archive .education-info p + p::before { content: " · "; }
+    .archive .course-grid { gap: 2pt 12pt; }
+    .archive h4 { margin-block: 8pt 4pt; }
+    .archive .timeline-content > p { margin-block: 3pt; }
+    .archive .container > h2 + div { break-before: avoid; }
+    .archive .container > h2 + div > :first-child { break-before: avoid; }
+    .archive :is(.education-item, .timeline-content, .project-card, .leadership-card, .skill-category) { break-inside: avoid; }
+}
+
+.archive h3 { margin-top: 1.3em; }
+.archive p { margin-top: .5em; }
+.archive ul { margin-top: .5em; }
+.archive li + li { margin-top: .4em; }
+.archive li { max-width: 85ch; }
+@media print {
+    .archive h3, .archive p:has(+ ul) { break-after: avoid; }
+    .archive li, .archive p { break-inside: avoid; max-width: none; }
+    .archive h3 { margin-top: 9pt; }
+    .archive .tab-content { margin-top: 14pt; }
+    .archive h2 { border-bottom: 1px solid var(--border); padding-bottom: 3pt; }
+}
+
+@media print {
+    #experience h3 + p + ul { break-inside: avoid; }
+    #experience h3 { break-after: avoid; }
+}
